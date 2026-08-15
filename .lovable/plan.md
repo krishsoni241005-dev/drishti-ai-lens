@@ -32,9 +32,9 @@ Shared UI: CameraPreview, CaptureButton, LoadingState, ResultCard, ConfidenceBad
 
 One camera experience for all visual features: permission request, rear camera default, live preview, capture, retake, upload fallback, resize/compress, progress state, graceful denial.
 
-## AI behavior
+## AI behavior (Google Gemini 2.5 Flash)
 
-All multimodal calls go through the server proxy with structured JSON responses that always carry a `confidence` value. Low/medium confidence is shown and spoken with an uncertainty phrase. Per-feature prompts: scene description (people, hazards, text, layout; 2–4 short sentences), OCR (extracted_text + spoken_text, reading order, EN/HI/GU, explicit "no readable text" case), voice Q&A (uses latest scene context, never guesses), obstacle warning (object, left/center/right, close/medium/far), colour identifier, medicine/label reader (warnings first + safety disclaimer), document reader (visible fields only, no identity verification claim).
+Every multimodal call goes from the client service to the secure server function, which forwards the compressed image plus the feature's prompt template to Google Gemini 2.5 Flash and returns validated structured JSON that always carries a `confidence` value. Low/medium confidence is shown and spoken with an uncertainty phrase. Per-feature prompts: scene description (people, hazards, text, layout; 2–4 short sentences), OCR (extracted_text + spoken_text, reading order, EN/HI/GU, explicit "no readable text" case), voice Q&A (uses latest scene context, never guesses), obstacle warning (object, left/center/right, close/medium/far), colour identifier, medicine/label reader (warnings first + safety disclaimer), document reader (visible fields only, no identity verification claim).
 
 Currency detection: full production UI on the shared camera, plus a reusable Roboflow service with env placeholders. Without credentials it shows an explicit "model integration required" state — never fabricated detections.
 
