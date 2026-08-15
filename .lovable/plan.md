@@ -7,7 +7,8 @@ A mobile-first, accessibility-first web app for visually impaired users in India
 This project runs on TanStack Start (React + Vite + Tailwind), not React Router. Everything requested is buildable, with two substitutions:
 
 - Routing uses file-based routes in `src/routes/` instead of React Router.
-- The secure AI proxy is a server function / server route (equivalent of `/api/gemini`) backed by Lovable Cloud AI (Gemini multimodal). The key stays server-side; nothing is exposed to the browser.
+- Visual AI runs on **Google Gemini 2.5 Flash** (`google/gemini-2.5-flash`), called only from a secure server-side function (the equivalent of `/api/gemini`). Credentials live in server-side environment variables and are never present in browser code.
+- End-to-end flow, stated explicitly in code structure and comments: User → React/PWA → shared camera/voice services → secure server function → Google Gemini 2.5 Flash → structured JSON → TTS/screen reader → User.
 
 Lovable Cloud will be enabled for authentication, feedback storage and aggregated analytics.
 
@@ -23,17 +24,17 @@ Lovable Cloud will be enabled for authentication, feedback storage and aggregate
 ## Shared architecture
 
 Hooks: `useCamera`, `useSpeechRecognition`, `useTTS`, `useGeolocation`, `useHaptics`, `useOnlineStatus`.
-Services: gemini client (calls the server proxy), roboflow currency service, history service (localStorage, last 10 text-only entries), feedback service.
-Utils: image resize to ~1024px max edge + JPEG compression + base64, centralized prompt templates, safe JSON parsing/validation, error mapping.
+Services: `geminiService` (typed client for the secure Gemini 2.5 Flash server function), roboflow currency service, history service (localStorage, last 10 text-only entries), feedback service.
+Utils: image resize to ~1024px max edge + JPEG compression + base64, centralized Gemini prompt templates, safe JSON parsing/validation, error mapping.
 Context: settings (language, TTS voice/speed, accessibility mode, haptics, emergency contact), auth, last-response (for global Repeat).
 
 Shared UI: CameraPreview, CaptureButton, LoadingState, ResultCard, ConfidenceBadge, ReplayButton, ShareButton, FeedbackButtons, AccessibilityControls, ErrorState, PermissionDialog, FeatureCard, BottomNavigation.
 
 One camera experience for all visual features: permission request, rear camera default, live preview, capture, retake, upload fallback, resize/compress, progress state, graceful denial.
 
-## AI behavior
+## AI behavior (Google Gemini 2.5 Flash)
 
-All multimodal calls go through the server proxy with structured JSON responses that always carry a `confidence` value. Low/medium confidence is shown and spoken with an uncertainty phrase. Per-feature prompts: scene description (people, hazards, text, layout; 2–4 short sentences), OCR (extracted_text + spoken_text, reading order, EN/HI/GU, explicit "no readable text" case), voice Q&A (uses latest scene context, never guesses), obstacle warning (object, left/center/right, close/medium/far), colour identifier, medicine/label reader (warnings first + safety disclaimer), document reader (visible fields only, no identity verification claim).
+Every multimodal call goes from the client service to the secure server function, which forwards the compressed image plus the feature's prompt template to Google Gemini 2.5 Flash and returns validated structured JSON that always carries a `confidence` value. Low/medium confidence is shown and spoken with an uncertainty phrase. Per-feature prompts: scene description (people, hazards, text, layout; 2–4 short sentences), OCR (extracted_text + spoken_text, reading order, EN/HI/GU, explicit "no readable text" case), voice Q&A (uses latest scene context, never guesses), obstacle warning (object, left/center/right, close/medium/far), colour identifier, medicine/label reader (warnings first + safety disclaimer), document reader (visible fields only, no identity verification claim).
 
 Currency detection: full production UI on the shared camera, plus a reusable Roboflow service with env placeholders. Without credentials it shows an explicit "model integration required" state — never fabricated detections.
 
