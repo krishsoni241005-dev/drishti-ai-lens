@@ -7,7 +7,8 @@ A mobile-first, accessibility-first web app for visually impaired users in India
 This project runs on TanStack Start (React + Vite + Tailwind), not React Router. Everything requested is buildable, with two substitutions:
 
 - Routing uses file-based routes in `src/routes/` instead of React Router.
-- The secure AI proxy is a server function / server route (equivalent of `/api/gemini`) backed by Lovable Cloud AI (Gemini multimodal). The key stays server-side; nothing is exposed to the browser.
+- Visual AI runs on **Google Gemini 2.5 Flash** (`google/gemini-2.5-flash`), called only from a secure server-side function (the equivalent of `/api/gemini`). Credentials live in server-side environment variables and are never present in browser code.
+- End-to-end flow, stated explicitly in code structure and comments: User → React/PWA → shared camera/voice services → secure server function → Google Gemini 2.5 Flash → structured JSON → TTS/screen reader → User.
 
 Lovable Cloud will be enabled for authentication, feedback storage and aggregated analytics.
 
