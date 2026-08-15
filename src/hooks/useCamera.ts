@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { cameraError } from "@/utils/errors";
-import { captureFromVideo } from "@/utils/image";
+import { cameraError, speakableError, type FriendlyError } from "@/utils/errors";
+import { captureFromVideo, type CompressedImage } from "@/utils/image";
 
 export type CameraStatus = "idle" | "starting" | "ready" | "denied" | "error";
 
@@ -13,7 +13,7 @@ export function useCamera() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [status, setStatus] = useState<CameraStatus>("idle");
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState<FriendlyError | null>(null);
 
   const stop = useCallback(() => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -25,7 +25,7 @@ export function useCamera() {
   const start = useCallback(async () => {
     if (streamRef.current) return true;
     setStatus("starting");
-    setError("");
+    setError(null);
     try {
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error("unsupported");
@@ -42,8 +42,8 @@ export function useCamera() {
       setStatus("ready");
       return true;
     } catch (err) {
-      const message = cameraError(err);
-      setError(message);
+      const friendly = cameraError(err);
+      setError(friendly);
       setStatus(
         err instanceof DOMException && (err.name === "NotAllowedError" || err.name === "SecurityError")
           ? "denied"
@@ -53,8 +53,8 @@ export function useCamera() {
     }
   }, []);
 
-  /** Returns a compressed base64 JPEG frame, or null when the camera is not ready. */
-  const capture = useCallback(async (): Promise<string | null> => {
+  /** Returns a compressed JPEG frame, or null when the camera is not ready. */
+  const capture = useCallback(async (): Promise<CompressedImage | null> => {
     const video = videoRef.current;
     if (!video || status !== "ready" || video.videoWidth === 0) return null;
     return captureFromVideo(video);
@@ -62,5 +62,14 @@ export function useCamera() {
 
   useEffect(() => () => stop(), [stop]);
 
-  return { videoRef, status, error, start, stop, capture, ready: status === "ready" };
+  return {
+    videoRef,
+    status,
+    error,
+    errorSpeech: error ? speakableError(error) : "",
+    start,
+    stop,
+    capture,
+    ready: status === "ready",
+  };
 }
