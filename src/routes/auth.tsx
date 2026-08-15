@@ -85,19 +85,6 @@ function AuthPage() {
     }
   }
 
-  async function signInWithGoogle() {
-    const { lovable } = await import("@/integrations/lovable/index");
-    const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
-    });
-    if (result.error) {
-      announceStatus("Google sign-in could not be completed. Please try email and password.", true);
-      return;
-    }
-    if (result.redirected) return;
-    void navigate({ to: "/dashboard", replace: true });
-  }
-
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <h1 className="text-3xl font-bold tracking-tight">
@@ -161,14 +148,6 @@ function AuthPage() {
           {busy ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
         </button>
       </form>
-
-      <button
-        type="button"
-        onClick={() => void signInWithGoogle()}
-        className="min-h-14 w-full rounded-xl border-2 border-border text-lg font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
-      >
-        Continue with Google
-      </button>
 
       <button
         type="button"
