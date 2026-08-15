@@ -39,9 +39,26 @@ Currency detection: full production UI on the shared camera, plus a reusable Rob
 
 Emergency SOS: large high-contrast button, explanation of what happens, confirmation step, geolocation attempt, Google Maps link, pre-filled WhatsApp message to the saved emergency contact; still works text-only if location fails. No shake trigger.
 
-## Accessibility
+## Accessibility (blind-user-first)
 
-Semantic HTML, ARIA labels, keyboard navigation, visible focus rings, live-region announcements for AI results, 44px+ targets, icon+text labels, no colour-only meaning, reduced-motion support, accessible dialogs/forms/errors. Settings toggles for Standard / Large Text / High Contrast, plus haptics via `navigator.vibrate()`.
+Core principle: "Drishti AI should be usable even when the user's eyes are closed." The app is audio-first and screen-reader-first; the visual UI is the secondary interface for low-vision users, sighted helpers and evaluators.
+
+- Full screen-reader operability: semantic HTML, proper heading hierarchy, landmarks (banner/nav/main/contentinfo), ARIA roles, labels and descriptions, and a simple flat navigation structure with no deep or hover-dependent menus. Sequential TalkBack navigation reaches every control in a sensible order.
+- Every control, including every icon-only button, carries a clear accessible name. No information is conveyed by icon, colour, animation, or screen position alone.
+- Spoken + live-region confirmation for every important action: "Scene Description selected", "Camera ready", "Image captured", "Processing image", "Scene description ready", plus loading, success, error and permission states.
+- AI results are spoken automatically via TTS, announced in an ARIA live region, and receive focus so the reader lands on the result. Errors and status changes take focus the same way.
+- Global, prominent "Repeat Last Response" available from the header/bottom nav and every feature page.
+- Haptic confirmation via `navigator.vibrate()` for capture, success, error and SOS confirmation, silently ignored where unsupported.
+- Voice-first wherever appropriate; Voice Q&A is operable almost entirely by speech (start listening, hear transcript read back, hear the answer, repeat), with text input as fallback.
+- Camera flow announces ready / captured / processing / result at each step, spoken and in a live region.
+- Any failure (camera, mic, location, speech recognition, TTS, network, AI) is explained in visible text and spoken aloud, always with an alternative action offered.
+- Forms (Login, Create Account, Settings, SOS) are fully keyboard- and screen-reader-usable: associated labels, described-by hints, `aria-invalid`, spoken validation errors, focus moved to the first error.
+- SOS is reachable from every screen and announces exactly what will happen before sending, with an explicit confirmation step.
+- First-run accessibility onboarding, itself fully spoken: preferred language (English / Hindi / Gujarati), speech rate and voice, and accessibility mode.
+- Retained visual accessibility: Standard / Large Text / High Contrast modes, visible focus indicators, 44px+ touch targets, reduced-motion support, accessible dialogs.
+- No hover-only interactions, no drag-and-drop or precise-positioning requirements for anything critical.
+- The flow is walked through end to end as a blind user would experience it: navigate sequentially, activate, hear labels, hear results, recover from errors, return to the dashboard.
+
 
 ## Errors and offline
 
@@ -66,9 +83,9 @@ Manifest, icons, installability, and a service worker that caches the app shell 
 
 ## Build order
 
-1. Enable Cloud (auth, feedback, analytics, roles) + design tokens + settings/accessibility context.
-2. Landing, auth flow, app shell with header/sidebar/bottom nav.
-3. Shared camera, AI proxy, TTS/speech hooks, ResultCard/feedback/share primitives.
+1. Enable Cloud (auth, feedback, analytics, roles) + design tokens + settings/accessibility context + global announcer (live region + TTS + haptics).
+2. Landing, auth flow, first-run accessibility onboarding, app shell with header/sidebar/bottom nav and global Repeat Last Response.
+3. Shared camera, AI proxy, TTS/speech hooks, ResultCard/feedback/share primitives with auto-speak and focus management.
 4. Five core features, then the six secondary features.
 5. History, settings, profile, feedback, admin analytics.
-6. PWA, offline handling, accessibility and error-state pass.
+6. PWA, offline handling, and a full blind-user pass: labels, focus order, announcements, error recovery.
