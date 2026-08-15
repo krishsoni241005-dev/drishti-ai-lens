@@ -24,8 +24,8 @@ Lovable Cloud will be enabled for authentication, feedback storage and aggregate
 ## Shared architecture
 
 Hooks: `useCamera`, `useSpeechRecognition`, `useTTS`, `useGeolocation`, `useHaptics`, `useOnlineStatus`.
-Services: gemini client (calls the server proxy), roboflow currency service, history service (localStorage, last 10 text-only entries), feedback service.
-Utils: image resize to ~1024px max edge + JPEG compression + base64, centralized prompt templates, safe JSON parsing/validation, error mapping.
+Services: `geminiService` (typed client for the secure Gemini 2.5 Flash server function), roboflow currency service, history service (localStorage, last 10 text-only entries), feedback service.
+Utils: image resize to ~1024px max edge + JPEG compression + base64, centralized Gemini prompt templates, safe JSON parsing/validation, error mapping.
 Context: settings (language, TTS voice/speed, accessibility mode, haptics, emergency contact), auth, last-response (for global Repeat).
 
 Shared UI: CameraPreview, CaptureButton, LoadingState, ResultCard, ConfidenceBadge, ReplayButton, ShareButton, FeedbackButtons, AccessibilityControls, ErrorState, PermissionDialog, FeatureCard, BottomNavigation.
