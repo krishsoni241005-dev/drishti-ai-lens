@@ -45,7 +45,7 @@ function languageLine(language: string) {
 export function buildPrompt(
   feature: FeatureKey,
   language: string,
-  extra?: { question?: string; sceneContext?: string },
+  extra?: { question?: string | undefined; sceneContext?: string | undefined },
 ): string {
   const lang = languageLine(language);
 
