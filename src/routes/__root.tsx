@@ -8,9 +8,14 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { AppFrame } from "@/components/layout/AppFrame";
+import { AnnouncerProvider } from "@/context/AnnouncerContext";
+import { AuthProvider } from "@/context/AuthContext";
+import { SettingsProvider } from "@/context/SettingsContext";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
@@ -76,22 +81,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+      },
+      { title: "Drishti AI — Real-Time Assistant for the Visually Impaired" },
+      {
+        name: "description",
+        content:
+          "Drishti AI describes your surroundings, reads text and identifies Indian currency aloud, built for blind and low-vision users.",
+      },
+      { name: "theme-color", content: "#0f766e" },
+      { property: "og:title", content: "Drishti AI — Real-Time Assistant for the Visually Impaired" },
+      {
+        property: "og:description",
+        content:
+          "Voice-first AI eyes for blind and low-vision users in India: scene description, text reading, currency detection and emergency SOS.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -119,8 +133,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SettingsProvider>
+        <AnnouncerProvider>
+          <AuthProvider>
+            <AppFrame>
+              {/* Required: nested routes render here. */}
+              <Outlet />
+            </AppFrame>
+          </AuthProvider>
+        </AnnouncerProvider>
+      </SettingsProvider>
     </QueryClientProvider>
   );
 }
+
