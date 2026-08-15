@@ -83,9 +83,9 @@ Manifest, icons, installability, and a service worker that caches the app shell 
 
 ## Build order
 
-1. Enable Cloud (auth, feedback, analytics, roles) + design tokens + settings/accessibility context.
-2. Landing, auth flow, app shell with header/sidebar/bottom nav.
-3. Shared camera, AI proxy, TTS/speech hooks, ResultCard/feedback/share primitives.
+1. Enable Cloud (auth, feedback, analytics, roles) + design tokens + settings/accessibility context + global announcer (live region + TTS + haptics).
+2. Landing, auth flow, first-run accessibility onboarding, app shell with header/sidebar/bottom nav and global Repeat Last Response.
+3. Shared camera, AI proxy, TTS/speech hooks, ResultCard/feedback/share primitives with auto-speak and focus management.
 4. Five core features, then the six secondary features.
 5. History, settings, profile, feedback, admin analytics.
-6. PWA, offline handling, accessibility and error-state pass.
+6. PWA, offline handling, and a full blind-user pass: labels, focus order, announcements, error recovery.
