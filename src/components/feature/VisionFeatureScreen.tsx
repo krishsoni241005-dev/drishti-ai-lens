@@ -226,28 +226,43 @@ export function VisionFeatureScreen<T extends AnyAiResult>({
 
       {result ? (
         <section
-          ref={resultRef}
-          tabIndex={-1}
           aria-label={`${title} result`}
-          className="space-y-4 rounded-2xl border-2 border-primary/40 bg-card p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+          className="space-y-4 rounded-2xl border-2 border-primary/40 bg-card p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold">Result</h2>
+            {/* Focus lands on the heading only: TalkBack announces "Result",
+                not the whole answer, so the spoken result is never doubled. */}
+            <h2 ref={resultRef} tabIndex={-1} className="text-2xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring">
+              Result
+            </h2>
             <ConfidenceBadge confidence={result.confidence} />
           </div>
           <p className="text-xl leading-relaxed">{result.spoken_text}</p>
           {renderDetails ? renderDetails(result) : null}
-          <button
-            type="button"
-            onClick={() => speak(result.spoken_text)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-secondary px-4 text-base font-semibold text-secondary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
-          >
-            <Volume2 aria-hidden="true" className="size-5" />
-            Read this aloud again
-          </button>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => speak(result.spoken_text)}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-secondary px-4 text-base font-semibold text-secondary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+              aria-label="Replay last response"
+            >
+              <Volume2 aria-hidden="true" className="size-5" />
+              Read this aloud again
+            </button>
+            <button
+              type="button"
+              onClick={() => void onShare()}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-border px-4 text-base font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+              aria-label="Share this result"
+            >
+              <Share2 aria-hidden="true" className="size-5" />
+              Share
+            </button>
+          </div>
           <FeedbackButtons feature={featureKey} confidence={result.confidence} />
         </section>
       ) : null}
+
     </div>
   );
 }
