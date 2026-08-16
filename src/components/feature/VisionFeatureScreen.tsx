@@ -1,5 +1,6 @@
-import { Camera, Loader2, RotateCcw, Upload, Volume2 } from "lucide-react";
+import { Camera, Loader2, RotateCcw, Share2, Upload, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+
 
 import { ConfidenceBadge } from "@/components/feature/ConfidenceBadge";
 import { FeedbackButtons } from "@/components/feature/FeedbackButtons";
