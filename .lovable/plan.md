@@ -14,10 +14,17 @@ Give "Describe my surroundings" its own page, built on the existing shared visio
 
 ## Behaviour (already provided by the shared screen)
 
-Camera starts and announces readiness on arrival, capture or photo upload compresses the image, Gemini 2.5 Flash returns structured JSON, the answer is spoken once through the coordinated announcer, focus moves to the result, confidence badge and feedback buttons show, and the entry is written to history.
+Camera starts and announces readiness on arrival; both live capture and the photo-upload fallback stay available. Images are compressed, sent to the existing secure server-side Gemini 2.5 Flash function, and the structured JSON reply comes back with a confidence value. The concise answer is spoken automatically once through the coordinated announcer — TTS or screen reader, never both — with an uncertainty phrase added when confidence is medium or low. Focus moves to the result, and the confidence badge, "Read this aloud again", "Start again" (retake) and feedback controls are all reachable by TalkBack. Errors are announced assertively in plain speakable language.
+
+## Small addition to the shared screen
+
+Add a **Share** control to the result card of `VisionFeatureScreen` (used by Scene and every later feature): uses the Web Share API when available, otherwise copies the spoken text to the clipboard, with a spoken confirmation either way and an explicit accessible label.
 
 ## Technical notes
 
 - Route string `createFileRoute("/scene")`; `src/routeTree.gen.ts` regenerates itself.
 - Typed as `VisionFeatureScreen<SceneResult>` from `src/services/gemini.ts`; scene has no extra structured fields, so no `renderDetails` / `historyDetails` overrides.
-- No backend, prompt, or service changes — the `scene` prompt already exists in `src/utils/prompts.ts`.
+- The existing secure Gemini proxy stays exactly as-is: the browser keeps calling `runGemini` → `askGemini` server function → Gemini 2.5 Flash. No direct browser-to-Google calls, no key exposure, no new backend architecture.
+- No prompt or database changes — the `scene` prompt already exists in `src/utils/prompts.ts`.
+- The global "Repeat last response" bar already persists the latest answer and stays available on this screen.
+
