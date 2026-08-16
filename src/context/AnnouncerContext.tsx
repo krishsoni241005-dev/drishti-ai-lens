@@ -14,13 +14,15 @@ import { useSettings } from "@/context/SettingsContext";
 /**
  * Coordinated audio for blind-first use.
  *
- * Rule: one message is delivered through exactly ONE channel, so screen-reader
- * users never hear the same sentence twice.
- *  - Screen reader in use  -> ARIA live region / focused element only; app TTS stays quiet.
- *  - No screen reader      -> app TTS speaks; the live region is not used for the same text.
- * A result additionally gets a SHORT cue ("Scene description ready") which is
- * never the same text as the result itself.
+ * TTS is never disabled because a screen reader is running. The only rule is
+ * that a single AI result is voiced exactly once:
+ *  - The full result text is spoken by Drishti TTS.
+ *  - The live region receives only a SHORT cue ("Description ready"), never the
+ *    same sentence, so TalkBack does not repeat the answer.
+ *  - Status messages follow the user's speech mode: in "screen-reader" mode they
+ *    go to the live region, otherwise they are spoken.
  */
+
 
 export type LastResponse = {
   text: string;
@@ -127,22 +129,15 @@ export function AnnouncerProvider({ children }: { children: ReactNode }) {
   const announceResult = useCallback(
     (text: string, cue: string, feature: string) => {
       remember(text, feature);
-      if (screenReaderMode) {
-        // The result element receives focus and carries the full text, so the
-        // screen reader reads it once. Only a short, different cue is queued.
-        pushLive(cue, false);
-        return;
-      }
+      // The answer is always spoken by Drishti TTS, screen reader or not.
       const spoken = rawSpeak(text);
-      if (spoken) {
-        // Live region gets a short cue only — never the same sentence as TTS.
-        pushLive(cue, false);
-      } else {
-        pushLive(text, false);
-      }
+      // The live region only ever gets the short cue, so TalkBack cannot repeat
+      // the same sentence. If TTS is unavailable the text itself is announced.
+      pushLive(spoken ? cue : text, false);
     },
-    [screenReaderMode, rawSpeak, pushLive, remember],
+    [rawSpeak, pushLive, remember],
   );
+
 
   const speak = useCallback(
     (text: string) => {

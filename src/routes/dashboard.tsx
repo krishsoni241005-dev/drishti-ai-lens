@@ -26,7 +26,8 @@ export const Route = createFileRoute("/dashboard")({
 
 const ACTIONS = [
   {
-    to: "/dashboard",
+    to: "/scene",
+
     icon: Camera,
     title: "Describe my surroundings",
     hint: "Hear what is around you, hazards first.",
