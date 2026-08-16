@@ -137,6 +137,23 @@ export function VisionFeatureScreen<T extends AnyAiResult>({
     [analyse, announceStatus],
   );
 
+  const onShare = useCallback(async () => {
+    if (!result) return;
+    const text = `${title}: ${result.spoken_text}`;
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({ title, text });
+        announceStatus("Shared.");
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      announceStatus("Result copied to the clipboard.");
+    } catch {
+      announceStatus("The result could not be shared.", true);
+    }
+  }, [announceStatus, result, title]);
+
+
   return (
     <div className="space-y-6">
       <header className="space-y-2">
