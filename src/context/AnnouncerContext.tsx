@@ -129,22 +129,15 @@ export function AnnouncerProvider({ children }: { children: ReactNode }) {
   const announceResult = useCallback(
     (text: string, cue: string, feature: string) => {
       remember(text, feature);
-      if (screenReaderMode) {
-        // The result element receives focus and carries the full text, so the
-        // screen reader reads it once. Only a short, different cue is queued.
-        pushLive(cue, false);
-        return;
-      }
+      // The answer is always spoken by Drishti TTS, screen reader or not.
       const spoken = rawSpeak(text);
-      if (spoken) {
-        // Live region gets a short cue only — never the same sentence as TTS.
-        pushLive(cue, false);
-      } else {
-        pushLive(text, false);
-      }
+      // The live region only ever gets the short cue, so TalkBack cannot repeat
+      // the same sentence. If TTS is unavailable the text itself is announced.
+      pushLive(spoken ? cue : text, false);
     },
-    [screenReaderMode, rawSpeak, pushLive, remember],
+    [rawSpeak, pushLive, remember],
   );
+
 
   const speak = useCallback(
     (text: string) => {
