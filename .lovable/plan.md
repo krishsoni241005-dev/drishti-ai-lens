@@ -14,7 +14,17 @@ Give "Describe my surroundings" its own page, built on the existing shared visio
 
 ## Behaviour (already provided by the shared screen)
 
-Camera starts and announces readiness on arrival; both live capture and the photo-upload fallback stay available. Images are compressed, sent to the existing secure server-side Gemini 2.5 Flash function, and the structured JSON reply comes back with a confidence value. The concise answer is spoken automatically once through the coordinated announcer — TTS or screen reader, never both — with an uncertainty phrase added when confidence is medium or low. Focus moves to the result, and the confidence badge, "Read this aloud again", "Start again" (retake) and feedback controls are all reachable by TalkBack. Errors are announced assertively in plain speakable language.
+Camera starts and announces readiness on arrival; both live capture and the photo-upload fallback stay available. Images are compressed, sent to the existing secure server-side Gemini 2.5 Flash function, and the structured JSON reply comes back with a confidence value. The concise answer is always spoken automatically by Drishti TTS, with an uncertainty phrase added when confidence is medium or low. Focus moves to the result, and the confidence badge, "Read this aloud again", "Start again" (retake) and feedback controls are all reachable by TalkBack. Errors are announced assertively in plain speakable language.
+
+### No duplicate result speech
+
+TTS is never disabled just because TalkBack is running. The rule is only that a single AI result is voiced once:
+
+- The result text is spoken through Drishti TTS. The live region receives a short non-duplicating cue ("Description ready") instead of the full answer, so TalkBack does not read the same sentence a second time.
+- The focused result element carries the answer visually and as its accessible name, but focus is moved only after the TTS utterance is queued, and the focus target is not also pushed into the live region.
+- Any new utterance cancels the previous one so answers never stack.
+- Normal screen-reader navigation and all status/accessibility announcements (camera ready, processing, errors, settings changes, confirmations) keep working exactly as before.
+- "Replay last response" re-speaks the full answer on demand from the global audio bar and the result card.
 
 ## Small addition to the shared screen
 
