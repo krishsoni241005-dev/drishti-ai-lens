@@ -14,13 +14,15 @@ import { useSettings } from "@/context/SettingsContext";
 /**
  * Coordinated audio for blind-first use.
  *
- * Rule: one message is delivered through exactly ONE channel, so screen-reader
- * users never hear the same sentence twice.
- *  - Screen reader in use  -> ARIA live region / focused element only; app TTS stays quiet.
- *  - No screen reader      -> app TTS speaks; the live region is not used for the same text.
- * A result additionally gets a SHORT cue ("Scene description ready") which is
- * never the same text as the result itself.
+ * TTS is never disabled because a screen reader is running. The only rule is
+ * that a single AI result is voiced exactly once:
+ *  - The full result text is spoken by Drishti TTS.
+ *  - The live region receives only a SHORT cue ("Description ready"), never the
+ *    same sentence, so TalkBack does not repeat the answer.
+ *  - Status messages follow the user's speech mode: in "screen-reader" mode they
+ *    go to the live region, otherwise they are spoken.
  */
+
 
 export type LastResponse = {
   text: string;
