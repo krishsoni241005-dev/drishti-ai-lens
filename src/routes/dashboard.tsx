@@ -32,7 +32,7 @@ const ACTIONS = [
     title: "Describe my surroundings",
     hint: "Hear what is around you, hazards first.",
   },
-  { to: "/dashboard", icon: ScanText, title: "Read text aloud", hint: "Signs, letters and labels." },
+  { to: "/read-text", icon: ScanText, title: "Read text aloud", hint: "Signs, letters and labels." },
   { to: "/dashboard", icon: Banknote, title: "Identify a rupee note", hint: "Indian currency detection." },
   {
     to: "/dashboard",
