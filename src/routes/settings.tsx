@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import { useAnnouncer } from "@/context/AnnouncerContext";
-import { useAuth } from "@/context/AuthContext";
 import {
   LANGUAGE_LABELS,
   useSettings,
@@ -24,11 +22,7 @@ export const Route = createFileRoute("/settings")({
       { property: "og:description", content: "Language, speech, haptics and accessibility preferences." },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <SettingsPage />
-    </RequireAuth>
-  ),
+  component: SettingsPage,
 });
 
 const SPEECH_MODES: { value: SpeechMode; label: string; hint: string }[] = [
