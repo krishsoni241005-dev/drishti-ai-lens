@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Trash2, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import { useAnnouncer } from "@/context/AnnouncerContext";
 import { historyService, type HistoryEntry } from "@/services/history";
 
@@ -18,11 +17,7 @@ export const Route = createFileRoute("/history")({
       { property: "og:description", content: "Replay recent AI answers stored privately on your device." },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <HistoryPage />
-    </RequireAuth>
-  ),
+  component: HistoryPage,
 });
 
 function HistoryPage() {

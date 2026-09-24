@@ -2,7 +2,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { Banknote, Camera, MessageCircleQuestion, ScanText, ShieldAlert } from "lucide-react";
 import { useEffect } from "react";
 
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import { useAnnouncer } from "@/context/AnnouncerContext";
 
 export const Route = createFileRoute("/dashboard")({
@@ -17,11 +16,7 @@ export const Route = createFileRoute("/dashboard")({
       { property: "og:description", content: "All Drishti AI assistance modes in one place." },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <Dashboard />
-    </RequireAuth>
-  ),
+  component: Dashboard,
 });
 
 const ACTIONS = [

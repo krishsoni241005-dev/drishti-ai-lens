@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { VisionFeatureScreen } from "@/components/feature/VisionFeatureScreen";
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import type { OcrResult } from "@/services/gemini";
 
 export const Route = createFileRoute("/read-text")({
@@ -20,11 +19,7 @@ export const Route = createFileRoute("/read-text")({
       },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <ReadTextPage />
-    </RequireAuth>
-  ),
+  component: ReadTextPage,
 });
 
 function ReadTextPage() {
