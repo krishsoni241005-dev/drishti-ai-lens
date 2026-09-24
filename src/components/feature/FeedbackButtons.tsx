@@ -2,7 +2,6 @@ import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
 
 import { useAnnouncer } from "@/context/AnnouncerContext";
-import { useAuth } from "@/context/AuthContext";
 import { analyticsService } from "@/services/feedback";
 import type { Confidence } from "@/utils/json";
 
