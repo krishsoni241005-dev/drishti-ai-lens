@@ -52,7 +52,6 @@ const DISPLAY_MODES: { value: AccessibilityMode; label: string }[] = [
 function SettingsPage() {
   const { settings, update } = useSettings();
   const { announceStatus, speak } = useAnnouncer();
-  const { signOut } = useAuth();
 
   useEffect(() => {
     announceStatus("Settings. Change language, speech behaviour, haptics and display mode.");
