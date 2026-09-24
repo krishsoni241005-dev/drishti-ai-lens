@@ -12,18 +12,15 @@ export function FeedbackButtons({
   feature: string;
   confidence: Confidence;
 }) {
-  const { user } = useAuth();
   const { announceStatus, vibrate } = useAnnouncer();
   const [sent, setSent] = useState<"up" | "down" | null>(null);
 
-  if (!user) return null;
-
-  async function send(helpful: boolean) {
+  function send(helpful: boolean) {
     setSent(helpful ? "up" : "down");
     vibrate(20);
-    const ok = await analyticsService.sendFeedback({ feature, helpful, confidence });
+    const ok = analyticsService.sendFeedback({ feature, helpful, confidence });
     announceStatus(
-      ok ? "Thank you. Your feedback was saved." : "Your feedback could not be saved right now.",
+      ok ? "Thank you. Your feedback was saved on this device." : "Your feedback could not be saved right now.",
     );
   }
 
