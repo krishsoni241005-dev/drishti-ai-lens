@@ -38,7 +38,7 @@ function Landing() {
 
   useEffect(() => {
     announceStatus(
-      "Welcome to Drishti AI, your AI eyes. Use the Get started button to create an account, or Sign in if you already have one.",
+      "Welcome to Drishti AI, your AI eyes. No account is needed. Press the Get started button to open the home screen and begin.",
     );
   }, [announceStatus]);
 
@@ -57,25 +57,18 @@ function Landing() {
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            to="/auth"
-            search={{ mode: "signup" }}
+            to="/dashboard"
+            aria-label="Get started. Opens the Drishti AI home screen with all assistance modes."
             className="flex min-h-16 w-full items-center justify-center rounded-2xl bg-primary px-8 text-xl font-bold text-primary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring sm:w-auto"
           >
             Get started
-          </Link>
-          <Link
-            to="/auth"
-            search={{ mode: "login" }}
-            className="flex min-h-16 w-full items-center justify-center rounded-2xl border-2 border-border px-8 text-xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring sm:w-auto"
-          >
-            Sign in
           </Link>
         </div>
         <button
           type="button"
           onClick={() =>
             speak(
-              "Drishti AI is a voice first assistant for blind and low vision users. It can describe your surroundings, read printed text, identify Indian rupee notes, warn you about obstacles, and send an emergency message with your location. To begin, choose Get started to create an account.",
+              "Drishti AI is a voice first assistant for blind and low vision users. It can describe your surroundings, read printed text, identify Indian rupee notes, warn you about obstacles, and send an emergency message with your location. No account or password is needed. To begin, choose Get started.",
             )
           }
           className="inline-flex min-h-14 items-center gap-2 rounded-xl bg-secondary px-6 text-lg font-semibold text-secondary-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
