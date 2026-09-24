@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { AppFrame } from "@/components/layout/AppFrame";
 import { AnnouncerProvider } from "@/context/AnnouncerContext";
-import { AuthProvider } from "@/context/AuthContext";
 import { SettingsProvider } from "@/context/SettingsContext";
 
 import appCss from "../styles.css?url";
@@ -135,12 +134,10 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <SettingsProvider>
         <AnnouncerProvider>
-          <AuthProvider>
-            <AppFrame>
-              {/* Required: nested routes render here. */}
-              <Outlet />
-            </AppFrame>
-          </AuthProvider>
+          <AppFrame>
+            {/* Required: nested routes render here. */}
+            <Outlet />
+          </AppFrame>
         </AnnouncerProvider>
       </SettingsProvider>
     </QueryClientProvider>
