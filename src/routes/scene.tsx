@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { VisionFeatureScreen } from "@/components/feature/VisionFeatureScreen";
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import type { SceneResult } from "@/services/gemini";
 
 export const Route = createFileRoute("/scene")({
@@ -20,11 +19,7 @@ export const Route = createFileRoute("/scene")({
       },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <ScenePage />
-    </RequireAuth>
-  ),
+  component: ScenePage,
 });
 
 function ScenePage() {

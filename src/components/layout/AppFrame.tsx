@@ -3,7 +3,6 @@ import { Eye, History, Home, Settings as SettingsIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { GlobalAudioBar } from "@/components/layout/GlobalAudioBar";
-import { useAuth } from "@/context/AuthContext";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: Home },
@@ -16,7 +15,6 @@ const NAV = [
  * always-available audio controls (Repeat last response / Stop speaking).
  */
 export function AppFrame({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isLanding = pathname === "/";
 
@@ -40,7 +38,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
             <span>Drishti AI</span>
           </Link>
 
-          {user && !isLanding ? (
+          {!isLanding ? (
             <nav aria-label="Main navigation">
               <ul className="flex items-center gap-1">
                 {NAV.map((item) => {

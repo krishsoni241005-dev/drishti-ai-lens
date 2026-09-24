@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 
-import { RequireAuth } from "@/components/layout/RequireAuth";
 import { useAnnouncer } from "@/context/AnnouncerContext";
-import { useAuth } from "@/context/AuthContext";
 import {
   LANGUAGE_LABELS,
   useSettings,
@@ -24,11 +22,7 @@ export const Route = createFileRoute("/settings")({
       { property: "og:description", content: "Language, speech, haptics and accessibility preferences." },
     ],
   }),
-  component: () => (
-    <RequireAuth>
-      <SettingsPage />
-    </RequireAuth>
-  ),
+  component: SettingsPage,
 });
 
 const SPEECH_MODES: { value: SpeechMode; label: string; hint: string }[] = [
@@ -58,7 +52,6 @@ const DISPLAY_MODES: { value: AccessibilityMode; label: string }[] = [
 function SettingsPage() {
   const { settings, update } = useSettings();
   const { announceStatus, speak } = useAnnouncer();
-  const { signOut } = useAuth();
 
   useEffect(() => {
     announceStatus("Settings. Change language, speech behaviour, haptics and display mode.");
@@ -180,9 +173,9 @@ function SettingsPage() {
         </label>
       </section>
 
-      <section aria-labelledby="account-heading" className="space-y-3">
-        <h2 id="account-heading" className="text-2xl font-bold">
-          Account
+      <section aria-labelledby="sos-heading" className="space-y-3">
+        <h2 id="sos-heading" className="text-2xl font-bold">
+          Emergency contact
         </h2>
         <label htmlFor="emergency" className="block text-lg font-semibold">
           Emergency contact number
@@ -194,16 +187,13 @@ function SettingsPage() {
           autoComplete="tel"
           value={settings.emergencyContact}
           onChange={(event) => update({ emergencyContact: event.target.value })}
-          onBlur={() => announceStatus("Emergency contact saved.")}
+          onBlur={() => announceStatus("Emergency contact saved on this device.")}
+          aria-describedby="emergency-hint"
           className="min-h-14 w-full rounded-xl border-2 border-border bg-background px-4 text-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
         />
-        <button
-          type="button"
-          onClick={() => void signOut()}
-          className="min-h-14 w-full rounded-xl border-2 border-border text-lg font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
-        >
-          Sign out
-        </button>
+        <p id="emergency-hint" className="text-base text-muted-foreground">
+          Used by Emergency SOS. All your settings are kept on this device only. No account is needed.
+        </p>
       </section>
     </div>
   );
