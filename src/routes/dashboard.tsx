@@ -28,14 +28,14 @@ const ACTIONS = [
     hint: "Hear what is around you, hazards first.",
   },
   { to: "/read-text", icon: ScanText, title: "Read text aloud", hint: "Signs, letters and labels." },
-  { to: "/dashboard", icon: Banknote, title: "Identify a rupee note", hint: "Indian currency detection." },
+  { to: "/currency", icon: Banknote, title: "Identify a rupee note", hint: "Indian currency detection." },
   {
-    to: "/dashboard",
+    to: "/voice",
     icon: MessageCircleQuestion,
     title: "Ask a question",
     hint: "Speak a question about what is in front of you.",
   },
-  { to: "/dashboard", icon: ShieldAlert, title: "Emergency SOS", hint: "Alert your trusted contact." },
+  { to: "/sos", icon: ShieldAlert, title: "Emergency SOS", hint: "Alert your trusted contact." },
 ] as const;
 
 function Dashboard() {

@@ -1,14 +1,9 @@
 /**
- * Indian currency detection service.
- *
- * Designed as a real integration point for a fine-tuned YOLOv8 / Roboflow
- * model. When the model credentials are not configured the service reports
- * "not configured" — it never fabricates a detection.
- *
- * Configure by setting these environment variables:
- *   VITE_ROBOFLOW_MODEL_URL   e.g. https://detect.roboflow.com/indian-currency/3
- *   VITE_ROBOFLOW_API_KEY     your Roboflow publishable inference key
+ * Indian currency detection service (fine-tuned YOLOv8 on Roboflow).
+ * Calls the secure server function; never holds credentials in the browser.
+ * Never fabricates a detection when the model is missing or uncertain.
  */
+import { detectCurrencyServer } from "@/lib/currency.functions";
 import type { Confidence } from "@/utils/json";
 
 export type CurrencyDetection = {
@@ -24,12 +19,7 @@ export type CurrencyOutcome =
   | { status: "unclear"; spoken_text: string }
   | { status: "error"; message: string };
 
-const MODEL_URL = import.meta.env["VITE_ROBOFLOW_MODEL_URL"] as string | undefined;
-const API_KEY = import.meta.env["VITE_ROBOFLOW_API_KEY"] as string | undefined;
-
-export function isCurrencyModelConfigured(): boolean {
-  return Boolean(MODEL_URL && API_KEY);
-}
+const VALID = new Set(["10", "20", "50", "100", "200", "500", "2000"]);
 
 function toConfidence(score: number): Confidence {
   if (score >= 0.85) return "high";
@@ -37,45 +27,39 @@ function toConfidence(score: number): Confidence {
   return "low";
 }
 
+const UNCLEAR = "I'm not fully sure about the currency denomination. Please try again with the note clearly visible.";
+const FAILED = "I could not identify the currency. Please place the note clearly in front of the camera and try again.";
+
 export async function detectCurrency(imageBase64: string): Promise<CurrencyOutcome> {
-  if (!isCurrencyModelConfigured()) return { status: "not_configured" };
-
-  try {
-    const response = await fetch(`${MODEL_URL}?api_key=${encodeURIComponent(API_KEY!)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: imageBase64,
-    });
-    if (!response.ok) {
-      return { status: "error", message: `Currency model responded with status ${response.status}.` };
-    }
-    const payload = (await response.json()) as {
-      predictions?: Array<{ class?: string; confidence?: number }>;
-    };
-    const best = (payload.predictions ?? [])
-      .slice()
-      .sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0];
-
-    if (!best || (best.confidence ?? 0) < 0.5 || !best.class) {
-      return {
-        status: "unclear",
-        spoken_text: "I couldn't identify this clearly. Please try better lighting and hold the note flat.",
-      };
-    }
-
-    const score = best.confidence ?? 0;
-    const denomination = String(best.class).replace(/[^0-9]/g, "") || String(best.class);
-    const certain = toConfidence(score);
-    const phrase =
-      certain === "high"
-        ? `This is a ${denomination} rupee note.`
-        : `I'm not fully sure, but this looks like a ${denomination} rupee note.`;
-
-    return {
-      status: "detected",
-      result: { denomination, confidenceScore: score, confidence: certain, spoken_text: phrase },
-    };
-  } catch {
-    return { status: "error", message: "The currency model could not be reached. Check your connection." };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return { status: "error", message: "I could not connect to the currency service. Please check your internet connection and try again." };
   }
+  let res;
+  try {
+    res = await detectCurrencyServer({ data: { imageBase64 } });
+  } catch (error) {
+    console.error("Currency detection failed", error);
+    return { status: "error", message: FAILED };
+  }
+  if (res.status === "not_configured") return { status: "not_configured" };
+  if (res.status === "error") return { status: "error", message: FAILED };
+
+  const best = res.predictions.slice().sort((a, b) => b.confidence - a.confidence)[0];
+  const denomination = best ? best.class.replace(/[^0-9]/g, "") : "";
+  if (!best || best.confidence < 0.6 || !VALID.has(denomination)) {
+    return { status: "unclear", spoken_text: UNCLEAR };
+  }
+  const confidence = toConfidence(best.confidence);
+  return {
+    status: "detected",
+    result: {
+      denomination,
+      confidenceScore: best.confidence,
+      confidence,
+      spoken_text:
+        confidence === "high"
+          ? `This is a ${denomination} rupee note.`
+          : `I'm not fully sure, but this looks like a ${denomination} rupee note.`,
+    },
+  };
 }

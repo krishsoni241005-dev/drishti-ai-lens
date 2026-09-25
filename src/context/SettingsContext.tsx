@@ -21,6 +21,7 @@ export type Settings = {
   haptics: boolean;
   speechMode: SpeechMode;
   emergencyContact: string;
+  emergencyContactName: string;
   onboarded: boolean;
 };
 
@@ -38,6 +39,7 @@ const DEFAULTS: Settings = {
   haptics: true,
   speechMode: "auto",
   emergencyContact: "",
+  emergencyContactName: "",
   onboarded: false,
 };
 
