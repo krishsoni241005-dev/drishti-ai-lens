@@ -63,7 +63,7 @@ function CurrencyPage() {
         announceResult(`Currency identified. ${outcome.result.spoken_text}`, "Currency result ready", "Identify a rupee note");
         historyService.add({
           feature: "Identify a rupee note",
-          featureKey: "currency" as never,
+          featureKey: "currency",
           spokenText: outcome.result.spoken_text,
           details: `${outcome.result.denomination} rupees`,
           confidence: outcome.result.confidence,
