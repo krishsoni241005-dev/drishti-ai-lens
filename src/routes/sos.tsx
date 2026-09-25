@@ -99,8 +99,9 @@ function SosPage() {
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     setLink(url);
     setBusy(false);
-    const win = window.open(url, "_blank", "noopener");
-    if (win !== null || typeof window.open !== "function") {
+    const win = window.open(url, "_blank");
+    if (win) {
+      win.opener = null;
       say("Your emergency message is ready. WhatsApp is opening with your emergency message.", true);
     } else {
       say("Your emergency message is ready. Press the Open WhatsApp link below to send it.", true);

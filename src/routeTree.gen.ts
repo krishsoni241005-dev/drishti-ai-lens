@@ -10,15 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CurrencyRouteImport } from './routes/currency'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as ReadTextRouteImport } from './routes/read-text'
 import { Route as SceneRouteImport } from './routes/scene'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SosRouteImport } from './routes/sos'
+import { Route as VoiceRouteImport } from './routes/voice'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurrencyRoute = CurrencyRouteImport.update({
+  id: '/currency',
+  path: '/currency',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -46,55 +54,97 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SosRoute = SosRouteImport.update({
+  id: '/sos',
+  path: '/sos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoiceRoute = VoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/currency': typeof CurrencyRoute
   '/dashboard': typeof DashboardRoute
   '/history': typeof HistoryRoute
   '/read-text': typeof ReadTextRoute
   '/scene': typeof SceneRoute
   '/settings': typeof SettingsRoute
+  '/sos': typeof SosRoute
+  '/voice': typeof VoiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/currency': typeof CurrencyRoute
   '/dashboard': typeof DashboardRoute
   '/history': typeof HistoryRoute
   '/read-text': typeof ReadTextRoute
   '/scene': typeof SceneRoute
   '/settings': typeof SettingsRoute
+  '/sos': typeof SosRoute
+  '/voice': typeof VoiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/currency': typeof CurrencyRoute
   '/dashboard': typeof DashboardRoute
   '/history': typeof HistoryRoute
   '/read-text': typeof ReadTextRoute
   '/scene': typeof SceneRoute
   '/settings': typeof SettingsRoute
+  '/sos': typeof SosRoute
+  '/voice': typeof VoiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/dashboard' | '/history' | '/read-text' | '/scene' | '/settings'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/history' | '/read-text' | '/scene' | '/settings'
-  id:
-    | '__root__'
     | '/'
+    | '/currency'
     | '/dashboard'
     | '/history'
     | '/read-text'
     | '/scene'
     | '/settings'
+    | '/sos'
+    | '/voice'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/currency'
+    | '/dashboard'
+    | '/history'
+    | '/read-text'
+    | '/scene'
+    | '/settings'
+    | '/sos'
+    | '/voice'
+  id:
+    | '__root__'
+    | '/'
+    | '/currency'
+    | '/dashboard'
+    | '/history'
+    | '/read-text'
+    | '/scene'
+    | '/settings'
+    | '/sos'
+    | '/voice'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CurrencyRoute: typeof CurrencyRoute
   DashboardRoute: typeof DashboardRoute
   HistoryRoute: typeof HistoryRoute
   ReadTextRoute: typeof ReadTextRoute
   SceneRoute: typeof SceneRoute
   SettingsRoute: typeof SettingsRoute
+  SosRoute: typeof SosRoute
+  VoiceRoute: typeof VoiceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/currency': {
+      id: '/currency'
+      path: '/currency'
+      fullPath: '/currency'
+      preLoaderRoute: typeof CurrencyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -141,16 +198,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sos': {
+      id: '/sos'
+      path: '/sos'
+      fullPath: '/sos'
+      preLoaderRoute: typeof SosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voice': {
+      id: '/voice'
+      path: '/voice'
+      fullPath: '/voice'
+      preLoaderRoute: typeof VoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CurrencyRoute: CurrencyRoute,
   DashboardRoute: DashboardRoute,
   HistoryRoute: HistoryRoute,
   ReadTextRoute: ReadTextRoute,
   SceneRoute: SceneRoute,
   SettingsRoute: SettingsRoute,
+  SosRoute: SosRoute,
+  VoiceRoute: VoiceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
