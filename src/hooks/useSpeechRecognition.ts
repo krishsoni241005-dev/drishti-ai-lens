@@ -45,7 +45,7 @@ export function useSpeechRecognition(language: string, onResult: RecognitionResu
   const start = useCallback(() => {
     const Ctor = getRecognitionCtor();
     if (!Ctor) {
-      setError("Voice input is not supported in this browser. You can type your question instead.");
+      setError("Voice input is not available in this browser. Please use a supported browser or try again.");
       return false;
     }
     try {
@@ -64,8 +64,8 @@ export function useSpeechRecognition(language: string, onResult: RecognitionResu
     recognition.onerror = (event) => {
       setError(
         event.error === "not-allowed"
-          ? "Microphone access was blocked. Please allow the microphone, or type your question."
-          : "I couldn't hear that clearly. Please try again.",
+          ? "Microphone access is required for voice questions."
+          : "I could not understand the question. Please try speaking again.",
       );
       setListening(false);
     };
