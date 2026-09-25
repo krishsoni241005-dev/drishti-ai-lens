@@ -177,8 +177,20 @@ function SettingsPage() {
         <h2 id="sos-heading" className="text-2xl font-bold">
           Emergency contact
         </h2>
+        <label htmlFor="emergency-name" className="block text-lg font-semibold">
+          Emergency contact name
+        </label>
+        <input
+          id="emergency-name"
+          type="text"
+          autoComplete="name"
+          value={settings.emergencyContactName}
+          onChange={(event) => update({ emergencyContactName: event.target.value })}
+          onBlur={() => announceStatus("Emergency contact name saved on this device.")}
+          className="min-h-14 w-full rounded-xl border-2 border-border bg-background px-4 text-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+        />
         <label htmlFor="emergency" className="block text-lg font-semibold">
-          Emergency contact number
+          Emergency contact phone number, with country code, for example +91 98765 43210
         </label>
         <input
           id="emergency"
